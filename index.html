@@ -1,0 +1,359 @@
+<title>이 도시에 인간은 나 하나뿐이다</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:title" content="이 도시에 인간은 나 하나뿐이다">
+<meta property="og:description" content="괴물들만 사는 밤의 도시 나이트폴. 인간은 200년 전에 멸종했다. 당신만 빼고.">
+<meta property="og:image" content="img/p_A.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* 레이아웃: 셔터를 올리고 들어가는 새벽 두 시의 편의점. 위는 따뜻한 가게 불빛, 아래로 갈수록 관리국 서류와 비 오는 거리. 밤 한 가지 테마로 고정. */
+:root{
+  --night:#0b0c16; --night-2:#141627; --line:#262a42; --rain:#cdd5ea; --mute:#8a90ab;
+  --blood:#d8283c; --gold:#e9b24c; --gold-2:#f6d58e; --ice:#7fd0ff; --paper:#ece4d0; --ink:#2b241b;
+  --steel:#2a2d36; --steel-2:#41454f;
+  --serif:"Nanum Myeongjo","Noto Serif KR",serif;
+  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"Nanum Gothic Coding",ui-monospace,monospace;
+  --pen:"Nanum Pen Script","Nanum Myeongjo",cursive;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--rain);font-family:var(--sans);font-size:16px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+a{color:inherit}
+h2{font-family:var(--serif);font-weight:800;font-size:clamp(26px,4vw,36px);line-height:1.3;margin:0;text-wrap:balance;color:#f4f2ee}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--mute);margin:0 0 10px}
+section{padding-block:72px}
+section+section{border-top:1px solid var(--line)}
+.hint{font-size:14px;color:var(--mute);margin:14px 0 0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* ── 셔터 게이트 ── */
+.gate{display:none}
+.js .gate{display:block;position:fixed;inset:0;z-index:50;overflow:hidden;background:transparent}
+.js body.locked{overflow:hidden}
+.gate .glow{position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 100%,rgba(255,236,190,.35),rgba(243,199,118,.12) 40%,rgba(0,0,0,0) 75%);opacity:0;transition:opacity .6s}
+.gate.open .glow{opacity:1}
+.gate .shutter{position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 85%,rgba(0,0,0,.45)),
+    repeating-linear-gradient(to bottom,#3d414b 0 22px,#2a2d35 22px 26px,#1a1c22 26px 30px,#4a4f5a 30px 32px);
+  box-shadow:inset 0 -14px 0 #8e929c,inset 0 -18px 0 #1a1c22;
+  transition:transform 1.6s cubic-bezier(.55,0,.25,1)}
+.gate .shutter::after{content:"";position:absolute;left:0;right:0;top:100%;height:90px;background:linear-gradient(rgba(255,226,160,.55),rgba(255,226,160,0));opacity:0;transition:opacity .3s}
+.gate.open .shutter::after{opacity:1}
+.gate .leak{position:absolute;left:0;right:0;bottom:0;height:10px;background:#ffe9b0;filter:blur(6px);opacity:.9;
+  animation:leak 3s ease-in-out infinite}
+@keyframes leak{50%{opacity:.55}}
+.gate .center{position:absolute;inset:0;display:grid;place-items:center;
+  padding:calc(env(safe-area-inset-top,0px) + 24px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px))}
+.gate .stack{display:grid;justify-items:center;gap:22px;text-align:center;max-width:640px;width:100%}
+.gate .sign{font-family:var(--mono);font-size:13px;letter-spacing:.2em;color:#e6e0d2;background:rgba(10,10,14,.72);border:1px solid #5a5e69;padding:6px 14px;border-radius:3px}
+.gate .sign b{color:var(--blood)}
+.gate .glogo{width:min(560px,100%);height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.8))}
+.switch{display:flex;align-items:center;gap:14px;background:linear-gradient(#5b5f69,#3a3d45);border:1px solid #6f737d;border-radius:8px;padding:12px 14px 12px 12px;
+  box-shadow:0 14px 30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18)}
+.switch .tag{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:#d2d4da;text-align:left;line-height:1.35}
+.enter{appearance:none;border:0;cursor:pointer;font:700 17px/1 var(--sans);color:#fff;letter-spacing:.06em;
+  background:radial-gradient(circle at 40% 35%,#ff5a66,#b3121f 70%);padding:16px 26px;border-radius:999px;
+  box-shadow:0 6px 0 #6e0911,0 10px 24px rgba(216,40,60,.55),inset 0 2px 0 rgba(255,255,255,.35);transition:transform .08s,box-shadow .08s}
+.enter:hover{filter:brightness(1.08)}
+.enter.press{transform:translateY(5px);box-shadow:0 1px 0 #6e0911,0 4px 12px rgba(216,40,60,.5),inset 0 2px 0 rgba(255,255,255,.25)}
+.click{font-family:var(--mono);font-weight:700;font-size:18px;color:#fff;opacity:0;transition:opacity .1s}
+.gate.pressed .click{opacity:1}
+.gate .flash{position:absolute;inset:0;background:#fff3d4;opacity:0;pointer-events:none}
+.gate .center{transition:opacity .4s,transform .4s}
+.gate.hideui .center{opacity:0;transform:translateY(8px)}
+.gate.open .shutter{transition:none;transform:translateY(-112%);animation:roll 2.6s cubic-bezier(.5,0,.35,1) both,slats 2.6s linear both,rattle .14s steps(2) 18}
+@keyframes roll{0%{transform:translateY(0)}7%{transform:translateY(-2.5%)}11%{transform:translateY(-1.5%)}18%{transform:translateY(-5%)}22%{transform:translateY(-4%)}100%{transform:translateY(-112%)}}
+@keyframes slats{from{background-position:0 0,0 0}to{background-position:0 0,0 -480px}}
+@keyframes rattle{0%{margin-left:-2px}100%{margin-left:2px}}
+.gate .flash{display:none}
+.gate.fast .shutter{transition-duration:.7s}
+.gate.fast.open .shutter{animation-duration:.7s}
+.gate.fast .center{transition-duration:.2s}
+.gate.gone{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+@media (prefers-reduced-motion:reduce){
+  .gate .leak{animation:none}
+  .gate.open .shutter{animation:roll 2.6s cubic-bezier(.5,0,.35,1) both,slats 2.6s linear both}
+}
+
+/* ── 히어로 ── */
+.hero{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:48px;align-items:center;padding-block:44px 64px}
+.cover{border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #3a2a14,0 30px 80px -20px rgba(233,178,76,.35)}
+.cover img{display:block;width:100%;height:auto}
+.logo{width:100%;max-width:580px;height:auto;display:block;margin:0 0 18px -8px}
+.greet{display:inline-block;font-family:var(--serif);font-weight:700;color:var(--ink);background:#fff6e6;border:3px solid #ce963c;border-radius:22px;padding:10px 20px;margin:0 0 20px;position:relative}
+.greet::after{content:"";position:absolute;left:28px;bottom:-12px;border:9px solid transparent;border-top-color:#ce963c;border-bottom:0}
+.greet small{font-family:var(--sans);font-weight:500;color:#8a6a3a;margin-right:8px}
+.lede{font-size:18px;max-width:34em;margin:0 0 28px;color:#e2e6f3}
+.lede b{color:#fff}
+.lede .red{color:#ff6b78;font-weight:700}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--blood);color:#fff;font-weight:700;text-decoration:none;
+  padding:14px 24px;border-radius:999px;font-size:17px;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--blood)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.meta span{font-family:var(--mono);font-size:13px;border:1px solid #333854;border-radius:4px;padding:3px 10px;color:var(--mute)}
+
+/* ── 관리국 전광 띠 ── */
+.ticker{display:flex;background:#160609;border-block:1px solid #3e1720;overflow:hidden;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.ticker .tag{flex:none;background:#fff;color:var(--blood);font-weight:700;padding:10px 18px;z-index:1;font-family:var(--mono)}
+.ticker .run{flex:1;min-width:0;overflow:hidden;white-space:nowrap;padding:10px 0}
+.ticker .run p{display:inline-block;margin:0;padding-left:100%;animation:run 30s linear infinite;color:#f3d6db}
+@keyframes run{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker .run p{animation:none;padding-left:16px}}
+
+/* ── 판별법 vs 점장 메모 ── */
+.checks{display:grid;gap:14px;margin-top:28px}
+.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.chk>div{padding:18px 20px;min-width:0}
+.chk .bureau{background:var(--night-2)}
+.chk small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;margin-bottom:6px}
+.chk .bureau small{color:var(--ice)}
+.rule-t{display:block;font-weight:700;color:#f1f3f9;font-size:17px}
+.why{display:block;margin-top:6px;font-size:14px;line-height:1.6;color:var(--mute)}
+.chk .memo{background:#efe6cf;color:var(--ink);position:relative}
+.chk .memo small{color:#9b6a1c}
+.memo-btn{appearance:none;border:0;background:none;padding:0;text-align:left;cursor:pointer;width:100%;font:400 25px/1.3 var(--pen);color:var(--ink)}
+.memo-btn .t{filter:blur(7px);transition:filter .3s;user-select:none}
+.memo-btn.open .t{filter:none;user-select:auto}
+.memo-btn .cue{display:block;font:500 13px/1 var(--sans);color:#9b6a1c;margin-top:6px}
+.memo-btn.open .cue{visibility:hidden}
+
+/* ── 인물 ── */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.tab{appearance:none;border:1px solid #343a58;background:transparent;color:var(--rain);font:500 15px/1 var(--sans);padding:10px 16px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#1d1408;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;margin-top:20px}
+.p{min-width:0;--c:var(--gold)}
+.pic{appearance:none;border:0;padding:0;background:#000;display:block;width:100%;aspect-ratio:600/877;position:relative;border-radius:6px;overflow:hidden;cursor:pointer;
+  box-shadow:0 0 0 1px #2a2f48;max-width:100%}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s,filter .4s}
+.pic:hover img{transform:scale(1.03)}
+.pic .back{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,12,.96) 30%,rgba(6,6,12,.75));color:#eef0f7;padding:20px;
+  display:flex;flex-direction:column;justify-content:flex-end;text-align:left;opacity:0;transition:opacity .3s;font-size:15px;line-height:1.65}
+.pic .back b{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--c);margin-bottom:8px;font-weight:700}
+.pic.flip .back{opacity:1}
+.pic.flip img{filter:blur(2px)}
+.badge{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:12px;font-weight:700;padding:3px 9px;border-radius:3px;background:rgba(8,8,14,.78);color:#eee;border:1px solid rgba(255,255,255,.18)}
+.badge.know{background:var(--gold);color:#1d1408;border-color:var(--gold)}
+.badge.danger{background:var(--blood);color:#fff;border-color:var(--blood)}
+.peek{position:absolute;right:10px;bottom:10px;font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:3px;background:rgba(8,8,14,.7);color:var(--gold-2)}
+.pic.flip .peek{visibility:hidden}
+.fac{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--c);margin-top:14px}
+.p h3{font-family:var(--serif);font-weight:800;font-size:24px;margin:2px 0 0;color:#f4f2ee}
+.role{margin:2px 0 8px;color:var(--mute);font-size:14px}
+.p q{display:block;font-family:var(--serif);font-weight:700;color:#e8e3d8;quotes:"“" "”"}
+.nose{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:12px;font-variant-numeric:tabular-nums}
+.nose i{flex:1;height:6px;background:#22263a;border-radius:3px;overflow:hidden}
+.nose i b{display:block;height:100%;background:var(--g)}
+
+/* ── 웹툰 ── */
+details{margin-top:24px;border:1px solid var(--line);border-radius:6px;background:var(--night-2)}
+summary{cursor:pointer;padding:16px 20px;font-weight:700;color:#f4f2ee;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"펼치기 ↓";font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:400}
+details[open] summary::after{content:"접기 ↑"}
+.reader{max-width:720px;margin:0 auto;padding:0 0 20px}
+.reader img{display:block;width:100%;height:auto}
+
+/* ── 상태창 ── */
+.status{margin-top:28px;font-family:var(--mono);background:#0f1120;border:1px solid #2c3152;border-radius:8px;padding:20px;overflow-x:auto}
+.status .top{color:var(--mute);font-size:14px;border-bottom:1px dashed #2c3152;padding-bottom:10px;margin-bottom:14px;white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rule{min-width:0}
+.rule h3{font-size:16px;margin:0 0 4px;color:#f4f2ee}
+.rule p{margin:0;font-family:var(--sans);font-size:15px;color:#c9cfe3}
+.warn{margin-top:22px;padding:16px 20px;border-left:3px solid var(--blood);background:#170a0e;color:#f2d8dc}
+
+/* ── 끝 ── */
+.end{text-align:center;padding-block:96px 80px}
+.end h2{margin-bottom:12px}
+.end p{color:var(--mute);margin:0 0 28px}
+footer{text-align:center;color:#555b77;font-size:13px;padding-block:24px 48px;font-family:var(--mono)}
+footer em{font-style:normal;color:#6f5a35}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-block:24px 48px}
+  .cover{max-width:380px;margin:0 auto;width:100%}
+  .chk{grid-template-columns:1fr}
+  .rules{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .p h3{font-size:20px}
+  section{padding-block:56px}
+}
+@media (max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="구미마트 셔터">
+  <div class="glow"></div>
+  <div class="shutter"><div class="leak"></div></div>
+  <div class="flash"></div>
+  <div class="center">
+    <div class="stack">
+      <span class="sign">구미마트 · 24 HOURS · <b>새벽 2:00</b></span>
+      <img class="glogo" src="img/logo.webp" alt="이 도시에 인간은 나 하나뿐이다" width="1100" height="364">
+      <div class="switch">
+        <span class="tag">SHUTTER<br>▲ OPEN</span>
+        <button class="enter" id="enter" type="button">입장하기</button>
+        <span class="click" aria-hidden="true">딸깍.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="cover"><img src="img/cover.webp" alt="비 오는 밤, 투명 우산 아래에서 꼬리 아홉으로 나를 감싸는 구미호 한월" width="800" height="1200"></div>
+    <div>
+      <img class="logo" src="img/logo.webp" alt="이 도시에 인간은 나 하나뿐이다" width="1100" height="364">
+      <p class="greet" id="h1" tabindex="-1"><small>한월</small>어서 와. 셔터 내리기 전에 들어와.</p>
+      <p class="lede">괴물들만 사는 밤의 도시, 나이트폴. 인간은 200년 전에 멸종해 전설 속 별미가 되었다.<br><br>어느 밤, 당신은 이 도시의 골목에서 눈을 떴다.<br><b>이 도시에 인간은 당신 하나뿐이다.</b><br><br>신고 포상금 5억. 먹히는 것보다 <span class="red">신고당하는 게</span> 더 위험하다.</p>
+      <a class="cta" href="https://crack.wrtn.ai" target="_blank" rel="noopener">크랙에서 플레이하기 →</a>
+      <div class="meta"><span>현대판타지 · 괴물 도시</span><span>잠입 생존</span><span>로맨스 · 코미디</span><span>자유 설정</span><span>♀ 4 · ♂ 2</span></div>
+    </div>
+  </header>
+</div>
+
+<div class="ticker" role="marquee" aria-label="종 관리국 공지">
+  <span class="tag">종 관리국</span>
+  <div class="run"><p>인간 흔적 신고 포상금 5억 &nbsp;·&nbsp; 냄새 · 체온 · 그림자 이상 발견 시 즉시 신고 &nbsp;·&nbsp; 나이트폴 시립박물관 '멸종동물 특별전: 인간' 연장 전시 &nbsp;·&nbsp; 오니짱의 '인간 코스프레 챌린지' 조회수 100만 돌파 &nbsp;·&nbsp; 구미마트 '괴물 냄새 향수' 재고 소진 임박 &nbsp;·&nbsp; 혈액 카페 신메뉴 출시</p></div>
+</div>
+
+<div class="wrap">
+  <section>
+    <p class="eyebrow">종 관리국 전단 / 구미마트 점장 메모</p>
+    <h2>이렇게 들킨다. 그리고 이렇게 숨는다</h2>
+    <div class="checks" id="checks"></div>
+    <p class="hint">흐린 메모를 누르면 점장의 손글씨가 보입니다.</p>
+  </section>
+
+  <section id="people">
+    <p class="eyebrow">나이트폴 주민 기록</p>
+    <h2>당신을 숨겨 줄 괴물, 당신을 찾는 괴물</h2>
+    <div class="tabs" role="tablist" aria-label="인물 분류">
+      <button class="tab on" role="tab" aria-selected="true" data-f="all">전체</button>
+      <button class="tab" role="tab" aria-selected="false" data-f="her">히로인</button>
+      <button class="tab" role="tab" aria-selected="false" data-f="him">그 밖의 사람들</button>
+      <button class="tab" role="tab" aria-selected="false" data-f="hunt">당신을 쫓는 쪽</button>
+    </div>
+    <p class="hint">사진을 누르면 그 사람이 숨기고 있는 것이 보입니다.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <p class="eyebrow">프롤로그 웹툰</p>
+    <h2>문밖의 목소리</h2>
+    <p style="max-width:36em;color:#e2e6f3;margin:14px 0 0">두 개의 달, 사람 모양 그림자, 새벽 두 시의 편의점. 셔터가 내려가고, 누군가 문을 두드린다.</p>
+    <details>
+      <summary>프롤로그 웹툰 읽기</summary>
+      <div class="reader">
+        <img src="img/prologue1.jpg" alt="프롤로그 1" loading="lazy" width="1000" height="6132">
+        <img src="img/prologue2.jpg" alt="프롤로그 2" loading="lazy" width="1000" height="3596">
+        <img src="img/prologue3.jpg" alt="프롤로그 3" loading="lazy" width="1000" height="4880">
+        <img src="img/prologue4.jpg" alt="프롤로그 4" loading="lazy" width="1000" height="7682">
+        <img src="img/prologue5.jpg" alt="프롤로그 5" loading="lazy" width="1000" height="3304">
+        <img src="img/prologue6.jpg" alt="프롤로그 6" loading="lazy" width="1000" height="5111">
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <p class="eyebrow">플레이 전에</p>
+    <h2>이 밤을 버티는 법</h2>
+    <div class="status">
+      <div class="top">[⌛1 | 📅12월 1일(화) | ⏰02:00 🌙 | 📍구미마트]</div>
+      <div class="rules">
+        <div class="rule"><h3>🩸 발각도</h3><p>실수하면 오르고, 숨으면 내려간다. 70을 넘으면 수사관이 직접 온다. 100이면 큰 사건이 터지지만 게임 오버는 없다.</p></div>
+        <div class="rule"><h3>🧴 향수</h3><p>한 병에 7일. 떨어지면 냄새가 샌다. 피 냄새만은 향수로도 못 가린다.</p></div>
+        <div class="rule"><h3>🤫 비밀</h3><p>누구에게 정체를 밝힐지는 당신이 정한다. 아는 사람만 공범이 된다.</p></div>
+        <div class="rule"><h3>💗 호감</h3><p>당신을 먹이로 보던 눈이, 지키는 눈으로 바뀐다.</p></div>
+      </div>
+    </div>
+    <p class="warn">목소리를 조심하세요. 이 도시엔 남의 목소리를 똑같이 흉내 내는 것이 있습니다.</p>
+  </section>
+
+  <section class="end">
+    <h2>새벽 두 시, 누군가 셔터를 두드린다</h2>
+    <p>첫 줄에 이름 / 나이 / 성별을 적으면 시작됩니다.</p>
+    <a class="cta" href="https://crack.wrtn.ai" target="_blank" rel="noopener">크랙에서 플레이하기 →</a>
+  </section>
+  <footer>루시로 · 이 도시에 인간은 나 하나뿐이다<br><em>※ 한월은 당신을 '손님'이라고 부르지 않습니다.</em></footer>
+</div>
+
+<script>
+/* 셔터 게이트 */
+(function(){
+  const gate=document.getElementById('gate'), btn=document.getElementById('enter');
+  let seen=false; try{seen=localStorage.getItem('hn_entered')==='1'}catch(e){}
+  document.body.classList.add('locked');
+  btn.focus({preventScroll:true});
+  let done=false;
+  function open(){
+    if(done) return; done=true;
+    btn.classList.add('press'); gate.classList.add('pressed');
+    const fast=gate.classList.contains('fast');
+    const t=[160,250,700,3250];
+    setTimeout(()=>btn.classList.remove('press'), t[0]);
+    setTimeout(()=>gate.classList.add('hideui'), t[1]);
+    setTimeout(()=>gate.classList.add('open'), t[2]);
+    setTimeout(()=>{gate.classList.add('gone');document.body.classList.remove('locked');
+      const h=document.getElementById('h1'); h&&h.focus({preventScroll:true});
+      try{localStorage.setItem('hn_entered','1')}catch(e){}
+    }, t[3]);
+    setTimeout(()=>{gate.hidden=true}, t[3]+300);
+  }
+  btn.addEventListener('click',open);
+})();
+
+/* 판별법 vs 메모 */
+const CK=[
+ ['손이 따뜻한 주민','밤의 종족은 체온이 낮다. 악수한 손이 따뜻하면, 사람의 체온이다.','밖에선 장갑 끼고, 내가 준 털목도리 하고 다녀. 따뜻하다고 하면 구미호 털이라 그렇다고 해.'],
+ ['유령도 아닌데 낮에 깨어 있는 주민','해가 뜨면 이 도시는 잔다. 낮에 깨어 있는 건 유령뿐이다.','해 뜨면 커튼 치고 누워. 잠 안 와도 불은 끄고. 반지하 유령한텐 들켜도 괜찮아.'],
+ ['땀 냄새가 나는 주민','이 도시에 땀을 흘리는 종족은 없다. 땀 냄새는 살아 있는 사람의 냄새다.','향수는 하루 한 번, 목이랑 손목. 뛰지 마, 땀 나. 다치면 나한테 먼저 와. 피는 흡혈귀들이 제일 먼저 맡아.'],
+ ['그림자가 사람 모양인 주민','흡혈귀와 유령은 그림자가 없고, 나머지는 뿔이나 꼬리, 귀가 비친다. 아무것도 없는 사람 모양은 하나뿐이다.','가로등 바로 밑은 피하고, 물웅덩이 옆으로 걷지 마. 그래도 걸리면 내 꼬리 그림자 안에 서.'],
+];
+document.getElementById('checks').innerHTML=CK.map(([a,n,b],i)=>`<div class="chk">
+ <div class="bureau"><small>관리국 판별법 0${i+1}</small><strong class="rule-t">${a}</strong><span class="why">${n}</span></div>
+ <div class="memo"><small>점장 메모</small><button class="memo-btn" type="button" aria-expanded="false"><span class="t">${b}</span><span class="cue">눌러서 읽기</span></button></div>
+</div>`).join('');
+document.querySelectorAll('.memo-btn').forEach(b=>b.addEventListener('click',()=>{const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
+
+/* 인물 */
+const P=[
+ {f:'her',c:'#e9b24c',img:'p_A',name:'한월',fac:'구미마트 점장 · 구미호',role:'외견 24 · 999살',q:'넌 이제 내 거야.',nose:92,badge:['know','🤫 정체를 앎'],
+  back:'천 년 수행의 마지막 1년을 채우는 방법은 하나, 인간의 간. 200년 전에 접은 꿈이, 당신 냄새를 맡은 밤 다시 눈을 떴다. 그래서 그녀는 지금 자기가 제일 무섭다.'},
+ {f:'her',c:'#ff6b78',img:'p_B',name:'세라',fac:'종 관리국 연구부 · 흡혈귀',role:'외견 27 · 312살',q:'체온이 조금 높으시네요. 메모해 둘게요.',nose:70,badge:['','🤫 의심 중'],
+  back:'인간 연구가 평생의 꿈. 신고하면 연구를 빼앗긴다. 그래서 그녀는 신고 대신 관찰을 고른다. 당신 곁에서, 아주 가까이.'},
+ {f:'her',c:'#ff7aa8',img:'p_C',name:'유리',fac:'대학생 인플루언서 · 오니',role:'20',q:'와, 인간 코스프레 장인이다! 뿔은 어디 숨겼어?',nose:35,badge:['','🤫 모름'],
+  back:'가문은 인간을 미워하라고 가르쳤다. 그녀는 인간을 사랑하는 방송을 한다. 입이 가볍고 힘 조절을 못 한다. 진짜를 만나면, 어느 쪽을 고를까.'},
+ {f:'her',c:'#c9c3ff',img:'p_D',name:'나시아',fac:'반지하의 원래 주인 · 유령',role:'나이 모름',q:'…나, 보여?',nose:0,badge:['','🤫 모름'],
+  back:'냄새를 못 맡는 유령이라 당신을 아무렇지 않게 대한다. 낮에도 깨어 있는 건 이 도시에 당신과 그녀뿐. 가끔, 자기도 사람이었던 것 같다고 말한다.'},
+ {f:'him',c:'#7fb4ff',img:'p_M',name:'아르튀르',fac:'택배 기사 · 듀라한',role:'외견 30대',q:'기사의 명예를 걸고, 오늘도 정시 배송이오!',nose:0,badge:['','🤫 모름'],
+  back:'목 위에서 푸른 불꽃이 탄다. 감정은 불꽃으로 다 티가 난다. 냄새를 못 맡아서 당신을 의심하지 않는 유일한 친구. 긴 밤에 잃어버린 건 머리만이 아니다.'},
+ {f:'hunt',c:'#d9dde8',img:'p_N',name:'범',fac:'숲의 사냥꾼 · 장산범',role:'외견 20대',q:'거기 있어? 문 좀 열어 줘.',nose:85,badge:['danger','추적 의뢰'],
+  back:'누구의 목소리든 똑같이 흉내 낸다. 만찬회의 의뢰로 당신을 쫓다가, 흥미가 생겼다. 그가 아는 사람의 목소리로 부를 땐, 꼭 하나가 틀린다.'},
+ {f:'hunt',c:'#8fa6c8',img:'p_T',name:'이빨',fac:'종 관리국 수사관 · 상어 인어',role:'나이 비공개',q:'신고 들어온 데가 이 근처라던데.',nose:100,badge:['danger','🩸 70 이상'],
+  back:'냄새 추적의 귀재. 선글라스를 올리고 공기를 맡는다. 발각도가 70을 넘으면, 그녀가 직접 셔터를 두드린다.'},
+];
+const G=document.getElementById('grid');
+const gcol=v=>v===0?'#4a5070':v<50?'var(--ice)':v<80?'var(--gold)':'var(--blood)';
+G.innerHTML=P.map(p=>`<article class="p" data-f="${p.f}" style="--c:${p.c}">
+ <button class="pic" type="button" aria-pressed="false" aria-label="${p.name}이 숨기고 있는 것 보기">
+  <img src="img/${p.img}.webp" alt="${p.name}" loading="lazy" width="600" height="877">
+  <span class="badge ${p.badge[0]}">${p.badge[1]}</span>
+  <span class="peek">비밀 ›</span>
+  <span class="back"><b>${p.name} · 숨기고 있는 것</b>${p.back}</span>
+ </button>
+ <div class="fac">${p.fac}</div><h3>${p.name}</h3><p class="role">${p.role}</p><q>${p.q}</q>
+ <div class="nose">후각<i><b style="width:${Math.max(p.nose,2)}%;--g:${gcol(p.nose)}"></b></i>${p.nose===0?'못 맡음':p.nose}</div>
+</article>`).join('');
+G.querySelectorAll('.pic').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('flip');b.setAttribute('aria-pressed',on)}));
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>{const on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+  G.querySelectorAll('.p').forEach(a=>a.hidden=!(t.dataset.f==='all'||a.dataset.f===t.dataset.f));
+}));
+</script>
